@@ -798,22 +798,34 @@
       display: flex;
       gap: 16px;
       width: max-content;
-    }
-    .services-track.is-running {
-      animation: services-scroll 55s linear infinite;
-    }
-    .services-marquee:hover .services-track { animation-play-state: paused; }
-    @keyframes services-scroll {
-      from { transform: translateX(0); }
-      to   { transform: translateX(calc(-50% - 8px)); }
+      will-change: transform;
     }
     .services-track .service-card { flex: 0 0 220px; }
+    .services-carousel { position: relative; }
+    .services-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-60%);
+      z-index: 2;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(13,20,64,0.1);
+      background: var(--white);
+      color: var(--blue-primary);
+      box-shadow: 0 6px 20px rgba(13,20,64,0.12);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .services-nav:hover { background: var(--blue-primary); color: var(--white); }
+    .services-nav svg { width: 20px; height: 20px; }
+    .services-nav-prev { left: -8px; }
+    .services-nav-next { right: -8px; }
     @media (max-width: 560px) {
       .services-track .service-card { flex-basis: 180px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .services-track.is-running { animation: none; }
-      .services-marquee { overflow-x: auto; }
+      .services-nav { width: 38px; height: 38px; }
+      .services-nav-prev { left: 0; }
+      .services-nav-next { right: 0; }
     }
     .service-card {
       background: var(--white);
@@ -1316,7 +1328,14 @@
         <h2 class="services-h2">A Navena Resolve com uma<br /><span>Assessoria Completa</span></h2>
         <p class="services-sub">Da estratégia à execução: tudo que seu negócio precisa para crescer online, em um só lugar.</p>
       </div>
-      <div class="services-marquee aos">
+      <div class="services-carousel aos">
+      <button type="button" class="services-nav services-nav-prev" id="servicesPrev" aria-label="Voltar serviços">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button type="button" class="services-nav services-nav-next" id="servicesNext" aria-label="Avançar serviços">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <div class="services-marquee">
         <div class="services-track" id="servicesTrack">
         <!-- 1. Meta Ads -->
         <div class="service-card">
@@ -1399,6 +1418,7 @@
           <p>Foto e vídeo profissional</p>
         </div>
         </div>
+      </div>
       </div>
       <div class="services-cta aos">
         <div class="cta-block">
@@ -1648,15 +1668,49 @@
     mobileClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
     function closeMobileMenu() { mobileMenu.classList.remove('open'); }
 
-    // ---- Faixa de serviços: duplica os cards para o loop não ter emenda ----
+    // ---- Faixa de serviços: loop contínuo com setas para voltar e avançar ----
     const servicesTrack = document.getElementById('servicesTrack');
     if (servicesTrack) {
-      Array.from(servicesTrack.children).forEach(card => {
+      const SPEED = 50; // pixels por segundo
+      const GAP = 16;
+      const originals = Array.from(servicesTrack.children);
+      // Duplica os cards para o loop não ter emenda
+      originals.forEach(card => {
         const clone = card.cloneNode(true);
         clone.setAttribute('aria-hidden', 'true');
         servicesTrack.appendChild(clone);
       });
-      servicesTrack.classList.add('is-running');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const marquee = servicesTrack.parentElement;
+      let setWidth = 1, step = 236, pos = 0, jump = 0, last = null, paused = false;
+      const measure = () => {
+        setWidth = servicesTrack.scrollWidth / 2 + GAP / 2;
+        step = originals[0].getBoundingClientRect().width + GAP;
+      };
+      measure();
+      window.addEventListener('resize', measure);
+      // Pausa só com mouse (no celular o toque não deixa a faixa travada)
+      marquee.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') paused = true; });
+      marquee.addEventListener('pointerleave', () => { paused = false; });
+      document.getElementById('servicesNext').addEventListener('click', () => { jump += step; });
+      document.getElementById('servicesPrev').addEventListener('click', () => { jump -= step; });
+
+      const frame = (t) => {
+        if (last === null) last = t;
+        const dt = Math.min((t - last) / 1000, 0.1);
+        last = t;
+        if (!paused && !reduceMotion) pos += SPEED * dt;
+        if (jump !== 0) {
+          const d = jump * Math.min(1, dt * 8);
+          pos += d;
+          jump -= d;
+          if (Math.abs(jump) < 0.5) { pos += jump; jump = 0; }
+        }
+        pos = ((pos % setWidth) + setWidth) % setWidth;
+        servicesTrack.style.transform = `translateX(${-pos}px)`;
+        requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
     }
 
     // ---- Animate on scroll (Intersection Observer) ----
