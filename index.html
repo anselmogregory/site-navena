@@ -1120,9 +1120,26 @@
       padding-right: 44px;
     }
     .form-select option { background: #1a2470; color: var(--white); }
-    @media (max-width: 560px) {
-      #leadForm > div:first-child { grid-template-columns: 1fr; }
-    }
+    /* Formulário em etapas: uma pergunta por vez */
+    .lead-steps { max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+    .step-progress { display: flex; align-items: center; gap: 14px; }
+    .step-progress-bar { flex: 1; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; }
+    .step-progress-bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #22c55e, #4ade80); border-radius: inherit; transition: width 0.35s ease; }
+    .step-count { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.6); white-space: nowrap; }
+    .form-step { display: none; flex-direction: column; gap: 14px; }
+    .form-step.is-active { display: flex; animation: step-in 0.35s ease; }
+    @keyframes step-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+    .step-question { font-size: clamp(20px, 3vw, 26px); font-weight: 700; color: var(--white); line-height: 1.3; }
+    .step-optional { font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.5); }
+    .lead-steps .form-input { padding: 16px 20px; font-size: 16px; }
+    .step-actions { display: flex; justify-content: space-between; gap: 12px; }
+    .step-back, .step-next { font-family: inherit; font-size: 15px; font-weight: 700; border-radius: 10px; padding: 14px 22px; cursor: pointer; transition: background 0.2s ease, transform 0.2s ease; }
+    .step-back { background: transparent; color: rgba(255,255,255,0.75); border: 1px solid rgba(255,255,255,0.25); }
+    .step-back:hover { background: rgba(255,255,255,0.08); }
+    .step-next { margin-left: auto; background: var(--white); color: var(--blue-dark); border: none; }
+    .step-next:hover { transform: translateY(-1px); }
+    .lead-steps .is-hidden { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { .form-step.is-active { animation: none; } }
   </style>
 </head>
 <body>
@@ -1179,7 +1196,7 @@
           </p>
           <div class="hero-ctas">
             <div class="cta-block">
-              <div class="btn-green-wrap"><a href="#contato" class="btn-green">QUERO ATRAIR MAIS CLIENTES</a></div>
+              <div class="btn-green-wrap"><a href="#contato" class="btn-green">QUERO VENDER MAIS COM A NAVENA</a></div>
               <div class="google-trust">
                 <svg viewBox="0 0 24 24" width="22" height="22" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
                 <span class="stars">★★★★★</span>
@@ -1422,7 +1439,7 @@
       </div>
       <div class="services-cta aos">
         <div class="cta-block">
-          <div class="btn-green-wrap"><a href="#contato" class="btn-green">QUERO ATRAIR MAIS CLIENTES</a></div>
+          <div class="btn-green-wrap"><a href="#contato" class="btn-green">QUERO VENDER MAIS COM A NAVENA</a></div>
           <div class="google-trust">
             <svg viewBox="0 0 24 24" width="22" height="22" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
             <span class="stars">★★★★★</span>
@@ -1530,30 +1547,30 @@
         </h2>
         <p style="color:rgba(255,255,255,0.7);font-size:17px;margin-bottom:48px;line-height:1.7;">Preencha o formulário abaixo e um especialista da Navena vai entrar em contato com você em até 24 horas.</p>
       </div>
-      <form id="leadForm" style="max-width:600px;margin:0 auto;display:flex;flex-direction:column;gap:16px;" class="aos aos-delay-1">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-          <div class="form-field">
-            <label class="form-label">Nome completo</label>
-            <input type="text" name="nome" placeholder="Seu nome" class="form-input" required />
-          </div>
-          <div class="form-field">
-            <label class="form-label">Telefone / WhatsApp</label>
-            <input type="tel" name="whatsapp" placeholder="(21) 9 0000-0000" class="form-input" required />
-          </div>
+      <form id="leadForm" class="lead-steps aos aos-delay-1" novalidate>
+        <div class="step-progress">
+          <div class="step-progress-bar"><span id="stepBar"></span></div>
+          <span class="step-count" id="stepCount">Pergunta 1 de 7</span>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-          <div class="form-field">
-            <label class="form-label">E-mail</label>
-            <input type="email" name="email" placeholder="seu@email.com" class="form-input" required />
-          </div>
-          <div class="form-field">
-            <label class="form-label">Instagram</label>
-            <input type="text" name="instagram" placeholder="@seuperfil" class="form-input" />
-          </div>
+        <div class="form-step is-active">
+          <label class="step-question" for="f-nome">Qual é o seu nome?</label>
+          <input type="text" id="f-nome" name="nome" placeholder="Seu nome completo" class="form-input" autocomplete="name" required />
         </div>
-        <div class="form-field">
-          <label class="form-label">Qual é o segmento do seu negócio?</label>
-          <select name="segmento" class="form-input form-select" required>
+        <div class="form-step">
+          <label class="step-question" for="f-whatsapp">Qual é o seu WhatsApp?</label>
+          <input type="tel" id="f-whatsapp" name="whatsapp" placeholder="(21) 9 0000-0000" class="form-input" autocomplete="tel" required />
+        </div>
+        <div class="form-step">
+          <label class="step-question" for="f-email">Qual é o seu melhor e-mail?</label>
+          <input type="email" id="f-email" name="email" placeholder="seu@email.com" class="form-input" autocomplete="email" required />
+        </div>
+        <div class="form-step">
+          <label class="step-question" for="f-instagram">Qual é o Instagram do seu negócio? <span class="step-optional">(opcional)</span></label>
+          <input type="text" id="f-instagram" name="instagram" placeholder="@seuperfil" class="form-input" />
+        </div>
+        <div class="form-step">
+          <label class="step-question" for="f-segmento">Qual é o segmento do seu negócio?</label>
+          <select id="f-segmento" name="segmento" class="form-input form-select" required>
             <option value="" disabled selected>Selecione o segmento</option>
             <option>🛍️ Comércio / Varejo</option>
             <option>🍽️ Alimentação / Restaurante</option>
@@ -1568,9 +1585,9 @@
             <option>Outro segmento</option>
           </select>
         </div>
-        <div class="form-field">
-          <label class="form-label">Qual o faturamento médio mensal do seu negócio?</label>
-          <select name="faturamento" class="form-input form-select" required>
+        <div class="form-step">
+          <label class="step-question" for="f-faturamento">Qual o faturamento médio mensal do seu negócio?</label>
+          <select id="f-faturamento" name="faturamento" class="form-input form-select" required>
             <option value="" disabled selected>Selecione o faturamento</option>
             <option>Ainda não faturando</option>
             <option>Até R$ 5.000 / mês</option>
@@ -1582,9 +1599,9 @@
             <option>Acima de R$ 300.000 / mês</option>
           </select>
         </div>
-        <div class="form-field">
-          <label class="form-label">Quanto você investe atualmente em tráfego pago por mês?</label>
-          <select name="investimento" class="form-input form-select" required>
+        <div class="form-step">
+          <label class="step-question" for="f-investimento">Quanto você investe hoje em tráfego pago por mês?</label>
+          <select id="f-investimento" name="investimento" class="form-input form-select" required>
             <option value="" disabled selected>Selecione o investimento</option>
             <option>Ainda não invisto em tráfego pago</option>
             <option>Até R$ 1.000 por mês</option>
@@ -1594,8 +1611,12 @@
             <option>Acima de R$ 50.000 por mês</option>
           </select>
         </div>
-        <div class="cta-block" style="margin-top:8px;">
-          <div class="btn-green-wrap"><button type="submit" class="btn-green">QUERO ATRAIR MAIS CLIENTES</button></div>
+        <div class="step-actions">
+          <button type="button" class="step-back is-hidden" id="stepBack">← Voltar</button>
+          <button type="button" class="step-next" id="stepNext">Continuar →</button>
+        </div>
+        <div class="cta-block is-hidden" id="stepSubmit" style="margin-top:8px;">
+          <div class="btn-green-wrap"><button type="submit" class="btn-green">QUERO VENDER MAIS COM A NAVENA</button></div>
           <div class="google-trust">
             <svg viewBox="0 0 24 24" width="22" height="22" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
             <span class="stars">★★★★★</span>
@@ -1731,6 +1752,67 @@
 
     // ---- Lead form: salva na planilha + abre WhatsApp ----
     const leadForm = document.getElementById('leadForm');
+
+    // ---- Formulário em etapas: uma pergunta por vez ----
+    if (leadForm) {
+      const steps = Array.from(leadForm.querySelectorAll('.form-step'));
+      const stepBack = document.getElementById('stepBack');
+      const stepNext = document.getElementById('stepNext');
+      const stepSubmit = document.getElementById('stepSubmit');
+      const stepBar = document.getElementById('stepBar');
+      const stepCount = document.getElementById('stepCount');
+      const fieldOf = (step) => step.querySelector('input, select');
+      let current = 0;
+
+      const showStep = (i, focus) => {
+        steps[current].classList.remove('is-active');
+        current = i;
+        steps[current].classList.add('is-active');
+        const last = current === steps.length - 1;
+        stepBack.classList.toggle('is-hidden', current === 0);
+        stepNext.classList.toggle('is-hidden', last);
+        stepSubmit.classList.toggle('is-hidden', !last);
+        stepBar.style.width = ((current + 1) / steps.length * 100) + '%';
+        stepCount.textContent = `Pergunta ${current + 1} de ${steps.length}`;
+        if (focus) fieldOf(steps[current]).focus({ preventScroll: true });
+      };
+
+      const goNext = () => {
+        const field = fieldOf(steps[current]);
+        if (!field.checkValidity()) { field.reportValidity(); return; }
+        if (current < steps.length - 1) showStep(current + 1, true);
+      };
+
+      stepNext.addEventListener('click', goNext);
+      stepBack.addEventListener('click', () => { if (current > 0) showStep(current - 1, true); });
+
+      // Enter avança em vez de enviar o formulário antes da hora
+      leadForm.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); goNext(); }
+      });
+
+      // Nas perguntas de escolha, avança sozinho ao selecionar
+      steps.forEach((step, i) => {
+        const field = fieldOf(step);
+        if (field.tagName === 'SELECT' && i < steps.length - 1) {
+          field.addEventListener('change', () => setTimeout(goNext, 250));
+        }
+      });
+
+      // Antes do envio, garante que todas as respostas obrigatórias foram dadas
+      leadForm.addEventListener('submit', (e) => {
+        const invalid = steps.findIndex(step => !fieldOf(step).checkValidity());
+        if (invalid !== -1) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          showStep(invalid, true);
+          fieldOf(steps[invalid]).reportValidity();
+        }
+      });
+
+      showStep(0, false);
+    }
+
     if (leadForm) {
       leadForm.addEventListener('submit', function(e) {
         e.preventDefault();
