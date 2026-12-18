@@ -787,11 +787,33 @@
       margin: 0 auto;
       line-height: 1.7;
     }
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
+    /* Faixa de serviços: uma fileira que corre da direita para a esquerda em loop */
+    .services-marquee {
+      overflow: hidden;
+      padding: 12px 0 28px;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+    }
+    .services-track {
+      display: flex;
       gap: 16px;
-      position: relative;
+      width: max-content;
+    }
+    .services-track.is-running {
+      animation: services-scroll 55s linear infinite;
+    }
+    .services-marquee:hover .services-track { animation-play-state: paused; }
+    @keyframes services-scroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(calc(-50% - 8px)); }
+    }
+    .services-track .service-card { flex: 0 0 220px; }
+    @media (max-width: 560px) {
+      .services-track .service-card { flex-basis: 180px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .services-track.is-running { animation: none; }
+      .services-marquee { overflow-x: auto; }
     }
     .service-card {
       background: var(--white);
@@ -1037,7 +1059,6 @@
       .footer-top { grid-template-columns: 1fr; gap: 32px; }
       .nav-links { display: none; }
       .hamburger { display: flex; }
-      .services-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 560px) {
       .auth-inner { gap: 24px; }
@@ -1295,9 +1316,10 @@
         <h2 class="services-h2">A Navena Resolve com uma<br /><span>Assessoria Completa</span></h2>
         <p class="services-sub">Da estratégia à execução: tudo que seu negócio precisa para crescer online, em um só lugar.</p>
       </div>
-      <div class="services-grid">
+      <div class="services-marquee aos">
+        <div class="services-track" id="servicesTrack">
         <!-- 1. Meta Ads -->
-        <div class="service-card aos aos-delay-1">
+        <div class="service-card">
           <div class="service-icon">
             <img src="logo-meta.png" alt="Meta Ads" style="width:80px;height:80px;border-radius:18px;object-fit:contain;display:block;" />
           </div>
@@ -1305,7 +1327,7 @@
           <p>Anúncios no Facebook e Instagram</p>
         </div>
         <!-- 2. Google Ads -->
-        <div class="service-card aos aos-delay-2">
+        <div class="service-card">
           <div class="service-icon">
             <img src="logo-google-ads.png" alt="Google Ads" style="width:80px;height:80px;border-radius:18px;object-fit:contain;display:block;" />
           </div>
@@ -1313,7 +1335,7 @@
           <p>Apareça no topo do Google</p>
         </div>
         <!-- 3. Social Media -->
-        <div class="service-card aos aos-delay-3">
+        <div class="service-card">
           <div class="service-icon">
             <img src="instagram_logo.jpg" alt="Social Media" style="width:80px;height:80px;border-radius:18px;object-fit:contain;display:block;" />
           </div>
@@ -1321,7 +1343,7 @@
           <p>Gestão completa das redes sociais</p>
         </div>
         <!-- 4. Designer -->
-        <div class="service-card aos aos-delay-4">
+        <div class="service-card">
           <div class="service-icon">
             <img src="Designer.jpeg" alt="Designer" style="width:80px;height:80px;border-radius:18px;object-fit:contain;display:block;" />
           </div>
@@ -1329,7 +1351,7 @@
           <p>Identidade visual e criativos</p>
         </div>
         <!-- 5. Edição de Vídeo -->
-        <div class="service-card aos aos-delay-5">
+        <div class="service-card">
           <div class="service-icon">
             <img src="Icone premiere.jpeg" alt="Edição de Vídeo" style="width:80px;height:80px;border-radius:18px;object-fit:contain;display:block;" />
           </div>
@@ -1337,7 +1359,7 @@
           <p>Reels, VSL e vídeos de alta conversão</p>
         </div>
         <!-- 6. Website -->
-        <div class="service-card aos aos-delay-6">
+        <div class="service-card">
           <div class="service-icon">
             <img src="WOrdpree novo.jpeg" alt="Website" style="width:80px;height:80px;border-radius:18px;object-fit:contain;display:block;" />
           </div>
@@ -1345,7 +1367,7 @@
           <p>Sites e páginas de alta conversão</p>
         </div>
         <!-- 7. CRM -->
-        <div class="service-card aos aos-delay-7">
+        <div class="service-card">
           <div class="service-icon">
             <img src="Logo CRM.png" alt="Criação de CRM" style="width:80px;height:80px;border-radius:18px;object-fit:contain;display:block;" />
           </div>
@@ -1353,7 +1375,7 @@
           <p>Organize e converta seus leads</p>
         </div>
         <!-- 8. Automações -->
-        <div class="service-card aos aos-delay-8">
+        <div class="service-card">
           <div class="service-icon">
             <img src="Logo automações.jpeg" alt="Automações" style="width:80px;height:80px;border-radius:18px;object-fit:contain;display:block;" />
           </div>
@@ -1361,7 +1383,7 @@
           <p>Marketing no piloto automático</p>
         </div>
         <!-- 9. Google Meu Negócio -->
-        <div class="service-card aos aos-delay-1">
+        <div class="service-card">
           <div class="service-icon">
             <img src="Google meu negocio.jpeg" alt="Google Meu Negócio" style="width:80px;height:80px;border-radius:18px;object-fit:contain;display:block;" />
           </div>
@@ -1369,12 +1391,13 @@
           <p>Líder nas pesquisas e Google Maps</p>
         </div>
         <!-- 10. Captação -->
-        <div class="service-card aos aos-delay-2">
+        <div class="service-card">
           <div class="service-icon">
             <img src="icone-camera.jpeg" alt="Captação" style="width:80px;height:80px;border-radius:18px;object-fit:cover;display:block;" />
           </div>
           <h3>Captação</h3>
           <p>Foto e vídeo profissional</p>
+        </div>
         </div>
       </div>
       <div class="services-cta aos">
@@ -1624,6 +1647,17 @@
     hamburgerBtn.addEventListener('click', () => mobileMenu.classList.add('open'));
     mobileClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
     function closeMobileMenu() { mobileMenu.classList.remove('open'); }
+
+    // ---- Faixa de serviços: duplica os cards para o loop não ter emenda ----
+    const servicesTrack = document.getElementById('servicesTrack');
+    if (servicesTrack) {
+      Array.from(servicesTrack.children).forEach(card => {
+        const clone = card.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        servicesTrack.appendChild(clone);
+      });
+      servicesTrack.classList.add('is-running');
+    }
 
     // ---- Animate on scroll (Intersection Observer) ----
     const aosEls = document.querySelectorAll('.aos');
